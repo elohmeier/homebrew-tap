@@ -10,8 +10,19 @@
   "customManagers": [
     {
       "customType": "regex",
+      "description": "OpenDataLoader PDF: update the release ZIP and its checksum together",
+      "managerFilePatterns": ["Formula/opendataloader-pdf.rb"],
+      "matchStrings": [
+        "url \"https://github\\.com/opendataloader-project/opendataloader-pdf/releases/download/(?<currentValue>v[^/]+)/opendataloader-pdf-cli-[^\"/]+\\.zip\"\\n  sha256 \"(?<currentDigest>[a-f0-9]{64})\""
+      ],
+      "depNameTemplate": "opendataloader-project/opendataloader-pdf",
+      "datasourceTemplate": "github-release-attachments",
+      "autoReplaceStringTemplate": "url \"https://github.com/{{{depName}}}/releases/download/{{{newValue}}}/opendataloader-pdf-cli-{{{replace '^v' '' newValue}}}.zip\"\n  sha256 \"{{{newDigest}}}\""
+    },
+    {
+      "customType": "regex",
       "description": "Homebrew formulae: GitHub release tag in URL path (v-prefixed)",
-      "fileMatch": ["^Formula/.+\\.rb$"],
+      "managerFilePatterns": ["Formula/**/*.rb"],
       "matchStrings": [
         "url \"https://github\\.com/(?<depName>[^/]+/[^/]+)/releases/download/v(?<currentValue>[^/]+)/[^\"]+\""
       ],
@@ -21,7 +32,7 @@
     {
       "customType": "regex",
       "description": "Homebrew formulae: version embedded in release artifact filename",
-      "fileMatch": ["^Formula/.+\\.rb$"],
+      "managerFilePatterns": ["Formula/**/*.rb"],
       "matchStrings": [
         "url \"https://github\\.com/(?<depName>[^/]+/[^/]+)/releases/download/v[^/]+/[^\"]*?[-_]v?(?<currentValue>\\d+\\.\\d+(?:\\.\\d+)?)(?:[-_.][^\"]*)?\\.(?:zip|tar\\.gz|tar\\.xz|tar\\.bz2|tgz|jar)\""
       ],
@@ -31,7 +42,7 @@
     {
       "customType": "regex",
       "description": "Homebrew formulae: GitHub archive tags (v-prefixed)",
-      "fileMatch": ["^Formula/.+\\.rb$"],
+      "managerFilePatterns": ["Formula/**/*.rb"],
       "matchStrings": [
         "url \"https://github\\.com/(?<depName>[^/]+/[^/]+)/archive/refs/tags/v(?<currentValue>[^\"]+)\\.tar\\.gz\""
       ],
@@ -41,7 +52,7 @@
     {
       "customType": "regex",
       "description": "Homebrew formulae: GitHub releases (no v prefix)",
-      "fileMatch": ["^Formula/ssh-to-age\\.rb$"],
+      "managerFilePatterns": ["Formula/ssh-to-age.rb"],
       "matchStrings": [
         "url \"https://github\\.com/(?<depName>[^/]+/[^/]+)/releases/download/(?<currentValue>[^/]+)/"
       ],
@@ -49,6 +60,12 @@
     }
   ],
   "packageRules": [
+    {
+      "description": "Use the checksum-aware manager for OpenDataLoader PDF",
+      "matchFileNames": ["Formula/opendataloader-pdf.rb"],
+      "matchDatasources": ["github-releases"],
+      "enabled": false
+    },
     {
       "description": "Do not automerge major updates",
       "matchUpdateTypes": ["major"],
