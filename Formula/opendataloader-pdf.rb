@@ -1,8 +1,8 @@
 class OpendataloaderPdf < Formula
   desc "PDF parser for AI-ready data extraction (Markdown, JSON, HTML)"
   homepage "https://github.com/opendataloader-project/opendataloader-pdf"
-  url "https://github.com/opendataloader-project/opendataloader-pdf/releases/download/v2.5.0/opendataloader-pdf-cli-2.5.0.zip"
-  sha256 "738e0a85b8fa82599205f47ede74dd76b0ede99e5bc5998b73c5f92320e6dc6b"
+  url "https://github.com/opendataloader-project/opendataloader-pdf/releases/download/v2.5.24/opendataloader-pdf-cli-2.5.24.zip"
+  sha256 "00fdecbd113af7d4e991ec06e6131df180bdfdc3ccf9e585c45fbdca67ca67c3"
   license "Apache-2.0"
 
   livecheck do
