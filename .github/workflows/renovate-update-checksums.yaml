@@ -30,7 +30,7 @@ jobs:
               continue
             fi
 
-            if ! git diff --name-only origin/main...HEAD | grep -qF "$formula"; then
+            if ! grep -qFx "$formula" < <(git diff --name-only origin/main...HEAD); then
               continue
             fi
 

@@ -2,9 +2,9 @@ class AgePluginSe < Formula
   desc "Age plugin for Apple Secure Enclave, with application-password unlock agent"
   homepage "https://github.com/elohmeier/age-plugin-se"
   url "https://github.com/elohmeier/age-plugin-se.git",
-      tag:      "v0.2.1-agent.5",
-      revision: "f5f50aac84e85abd626e3dae01e41198be41b91e"
-  version "0.2.1-agent.5"
+      tag:      "v0.3.0-agent.1",
+      revision: "1d382f7b7cc59cb9593a49e49d8a33a62013e3a6"
+  version "0.3.0-agent.1"
   license "MIT"
   head "https://github.com/elohmeier/age-plugin-se.git", branch: "agent"
 
@@ -26,6 +26,6 @@ class AgePluginSe < Formula
            "-o", "secret.txt.age", "secret.txt"
     assert_path_exists testpath/"secret.txt.age"
 
-    assert_match "v0.2.1", shell_output("#{bin}/age-plugin-se --version")
+    assert_match "v0.3.0", shell_output("#{bin}/age-plugin-se --version")
   end
 end
