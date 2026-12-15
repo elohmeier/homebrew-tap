@@ -1,7 +1,7 @@
 class JsonnetLanguageServer < Formula
   desc "Language Server Protocol implementation for Jsonnet"
   homepage "https://github.com/grafana/jsonnet-language-server"
-  url "https://github.com/grafana/jsonnet-language-server/archive/refs/tags/v0.17.0.tar.gz"
+  url "https://github.com/grafana/jsonnet-language-server/archive/refs/tags/v0.18.0.tar.gz"
   sha256 "7d51fbd633475f449772c95e410ffb498df5e4e2102c7ac49072a76f38a5b98b"
   license "AGPL-3.0-only"
   head "https://github.com/grafana/jsonnet-language-server.git", branch: "main"
